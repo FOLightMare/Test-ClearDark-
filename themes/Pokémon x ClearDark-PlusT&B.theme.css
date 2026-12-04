@@ -1,16 +1,16 @@
 /**
- * @name Pokémon x ClearDark+v2-T&B
+ * @name Pokémon x ClearDark+v2
  * @author Lighty.Jr
  * @authorId 975102868564639835
  * @version 2.4.0-S
- * @description Version 2 of that Translucent Clear Dark Glass Discord theme with a special acolyte (Test & Beta)
+ * @description Version 2 of that Translucent Clear Dark Glass Discord theme with a special acolyte
  * @website https://fo-lighty.github.io/ClearDark-Plus
  * @source https://github.com/FO-Lighty/ClearDark-Plus
  */
 
   /* IMPORT CSS */
-  @import url("https://folightmare.github.io/Test-ClearDark-/css/PxCD-source.css");
-  @import url("https
+  @import url("https://fo-lighty.github.io/ClearDark-Plus/css/PxCD-main.css");
+  @import url("https://fo-lighty.github.io/ClearDark-Plus/css/additionals.css");
   /* SETTINGS */
 :root {
   /* ACCENT COLORS */
@@ -77,6 +77,8 @@
   --message-width: fit-content; /* Width of the message cards: fit-content = follows the text, username and time / auto = full width [default: fit-content]. */
   --message-max-width: 100%; /* Maximum width of the message cards, e.g. 70% or 800px (100% = no limit) [default: 100%]. */
   --message-toolbar-space: 240px; /* With fit-content cards: approximate width of the hover toolbar. With less free room on the right of a card, the toolbar goes above it [default: 240px]. */
+  --message-reply-style: inline; /* inline = the reply sits on the username line / discord = Discord's layout, above the username [default: inline]. */
+  --message-reply-max-width: 24rem; /* With inline replies: maximum width of the reply before it is cut with "..." [default: 24rem]. */
   /* USER MODAL BACKGROUND */
   --user-modal-image: var(--background-image); /* user modal background image (link must be HTTPS) (not applied to nitro users) [default: var(--background-image)] */
   --user-modal-position: var(--background-position); /* user modal position [default: var(--background-position)] */

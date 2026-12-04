@@ -120,6 +120,8 @@ $calc: h calc(#{$sf} * s) l / alpha; // avoid repetition
   --message-width: fit-content;
   --message-max-width: 100%;
   --message-toolbar-space: 240px;
+  --message-reply-style: inline;
+  --message-reply-max-width: 24rem;
   --accent-text-color: hsl(57,69%,81%);
 
   --reply-accent: #d4d2ae;
