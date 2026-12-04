@@ -3,8 +3,8 @@
 #{c(modals root)} {
   @include glass(cv('shading.modal'), var(--glass-radius-large));
 
-  // modals that are meant to be see-through (image viewer...)
-  &:is(#{c(modals rootNoBg)}, #{c(modals rootTransparent)}) {
+  // modals that are meant to be see-through (image / video viewer...)
+  &:is(#{c(modals rootNoBg)}, #{c(modals rootTransparent)}, #{c(modals imageViewer carouselModal)}) {
     background: transparent !important;
     box-shadow: none !important;
     backdrop-filter: none !important;
