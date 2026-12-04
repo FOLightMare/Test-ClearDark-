@@ -1155,6 +1155,56 @@ code {
     pointer-events: auto;
   }
 }
+@container style(--message-reply-style: inline) {
+  .message_SY_P2T.cozy_2i8Bfm:has(.repliedMessage_2i8Bfm) .contents_2i8Bfm:has(> .repliedMessage_2i8Bfm) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 8px;
+    align-items: center;
+  }
+  .message_SY_P2T.cozy_2i8Bfm:has(.repliedMessage_2i8Bfm) .contents_2i8Bfm:has(> .repliedMessage_2i8Bfm) > :where(:not(.avatar_2i8Bfm, .avatarDecoration_2i8Bfm)) {
+    grid-column: 1/-1;
+  }
+  .message_SY_P2T.cozy_2i8Bfm:has(.repliedMessage_2i8Bfm) .contents_2i8Bfm:has(> .repliedMessage_2i8Bfm) > .header_2i8Bfm {
+    grid-row: 1;
+    grid-column: 1;
+  }
+  .message_SY_P2T.cozy_2i8Bfm:has(.repliedMessage_2i8Bfm) .contents_2i8Bfm:has(> .repliedMessage_2i8Bfm) > .repliedMessage_2i8Bfm {
+    grid-row: 1;
+    grid-column: 2;
+    max-width: var(--message-reply-max-width, 24rem);
+    min-width: 0;
+    margin: 0;
+    font-size: 0.8125rem;
+    opacity: 0.85;
+  }
+  .message_SY_P2T.cozy_2i8Bfm:has(.repliedMessage_2i8Bfm) .contents_2i8Bfm:has(> .repliedMessage_2i8Bfm) > .repliedMessage_2i8Bfm::before {
+    content: "↪";
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0 4px 0 0;
+    border: none;
+    transform: none;
+    color: var(--text-muted);
+  }
+  .message_SY_P2T.cozy_2i8Bfm:has(.repliedMessage_2i8Bfm) .repliedMessageClickableSpine_2i8Bfm {
+    display: none;
+  }
+  .message_SY_P2T.cozy_2i8Bfm:has(.repliedMessage_2i8Bfm) .avatar_2i8Bfm {
+    top: 0;
+  }
+  .message_SY_P2T.cozy_2i8Bfm:has(.repliedMessage_2i8Bfm) .avatarDecoration_2i8Bfm {
+    inset-block-start: -2px !important;
+    inset-inline-start: -54px !important;
+  }
+  .a11y-font-scaled-down .message_SY_P2T.cozy_2i8Bfm:has(.repliedMessage_2i8Bfm) .avatar_2i8Bfm {
+    top: 0;
+  }
+  .a11y-font-scaled-down .message_SY_P2T.cozy_2i8Bfm:has(.repliedMessage_2i8Bfm) .avatarDecoration_2i8Bfm {
+    inset-block-start: 0 !important;
+  }
+}
 .container_BkGrJJ {
   background: hsl(from var(--hsl-background-shading) h s l/calc(var(--background-shading-percent) * 0.3));
 }
@@ -5008,6 +5058,8 @@ code {
   --message-width: fit-content;
   --message-max-width: 100%;
   --message-toolbar-space: 240px;
+  --message-reply-style: inline;
+  --message-reply-max-width: 24rem;
   --accent-text-color: hsl(216,17%,94%);
   --reply-accent: #738292;
   --reply-hue: 211;
