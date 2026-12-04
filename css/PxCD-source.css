@@ -2412,7 +2412,7 @@ code {
   box-shadow: var(--glass-edge), var(--glass-drop-shadow);
   backdrop-filter: var(--glass-filter);
 }
-:is(.root__KoJTP, .container_dvN-MP):is(.container_a1DYes, .forcedTransparency__8a837) {
+:is(.root__KoJTP, .container_dvN-MP):is(.container_a1DYes, .forcedTransparency__8a837, .carouselModal_7QK1F9) {
   background: transparent !important;
   box-shadow: none !important;
   backdrop-filter: none !important;
