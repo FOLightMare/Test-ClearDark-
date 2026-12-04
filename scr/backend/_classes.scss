@@ -3512,6 +3512,8 @@ $classes: (
   // Anything not within a sub-category are used across the other sub-categories.
   // Assuming an un-altered fork/repo, you can see more info within ../pyrite/source/theme/profile/_index.scss
   'profile': (
+      // board widgets (Favorite Game, Games I Like, Want to Play...)
+      'widgetCard': 'container_FNEkcu',
       // Generic-ish classes
       // default colours are now provided with inline styling.
       'badgeList': 'container_IqWmhA',

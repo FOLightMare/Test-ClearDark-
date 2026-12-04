@@ -472,7 +472,7 @@
   &:after {
     position: absolute;
     content: " ";
-    width: calc(50% - 60px);
+    width: calc(50% - 80px);
     height: 1px;
     top: 0;
     bottom: 0;
@@ -484,10 +484,11 @@
   &:after { right: 0; }
 }
 
+// date in a glass pill, sitting between the two lines
 #{c(chat divider content)} {
-  width: 120px;
-  padding: 2px 0;
-  background-color: none;
+  @include glass($radius: 999px, $shadow: false);
+  width: fit-content;
+  padding: 3px 12px;
   text-align: center;
 }
 
@@ -588,77 +589,3 @@
 		pointer-events: auto;
 	}
 }
-
-// REPLY ON THE USERNAME LINE
-// --message-reply-style: inline -> the reply sits on the username line, after the time
-//                        discord -> Discord's layout (reply above the username, with the curved line)
-// The message contents become a 2-column grid: username line | reply, then the message below.
-@container style(--message-reply-style: inline) {
-	#{c(chat message)}#{c(chat cozy)}:has(#{c(chat replied message)}) {
-		#{c(chat messageContents)}:has(> #{c(chat replied message)}) {
-			display: grid;
-			grid-template-columns: auto minmax(0, 1fr);
-			column-gap: 8px;
-			align-items: center;
-
-			// everything else takes the full width, under the username line
-			// (:where keeps this rule weaker than the two placements below)
-			> :where(:not(#{c(chat chatAvatar)}, #{c(chat avatarDecoration)})) {
-				grid-column: 1 / -1;
-			}
-
-			> #{c(chat chatHeaderUsername)} {
-				grid-row: 1;
-				grid-column: 1;
-			}
-
-			> #{c(chat replied message)} {
-				grid-row: 1;
-				grid-column: 2;
-				// short reply: fully shown / long reply: cut with "..." without stretching the card too much
-				max-width: var(--message-reply-max-width, 24rem);
-				min-width: 0;
-				margin: 0;
-				font-size: 0.8125rem;
-				opacity: 0.85;
-
-				// the curved line becomes a small reply arrow
-				&::before {
-					content: '\21AA';
-					position: static;
-					width: auto;
-					height: auto;
-					margin: 0 4px 0 0;
-					border: none;
-					transform: none;
-					color: cv('text.muted');
-				}
-			}
-		}
-
-		#{c(chat replied spine)} {
-			display: none;
-		}
-
-		// the avatar does not need to move down anymore
-		#{c(chat chatAvatar)} {
-			top: 0;
-		}
-
-		#{c(chat avatarDecoration)} {
-			inset-block-start: -2px !important;
-			inset-inline-start: -54px !important;
-		}
-	}
-
-	.a11y-font-scaled-down #{c(chat message)}#{c(chat cozy)}:has(#{c(chat replied message)}) {
-		#{c(chat chatAvatar)} {
-			top: 0;
-		}
-
-		#{c(chat avatarDecoration)} {
-			inset-block-start: 0 !important;
-		}
-	}
-}
-

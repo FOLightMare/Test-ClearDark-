@@ -8,6 +8,7 @@
 // NO NITRO PROFILE
 #{c(profile userPopout)} {
   @include glass-edge;
+  backdrop-filter: var(--glass-filter);
   &:not(#{c(profile customTheme)}) {
     &::before {
       content: '';
@@ -175,4 +176,9 @@
 }
 #{c(profile modal profile)} {
   border-radius: 15px !important;
+}
+
+// PROFILE WIDGET CARDS (Favorite Game, Games I Like, Want to Play...)
+#{c(profile widgetCard)} {
+  @include glass(cv('shading.card'), var(--custom-application-widget-card-radius, var(--glass-radius)), $shadow: false, $important: true);
 }
