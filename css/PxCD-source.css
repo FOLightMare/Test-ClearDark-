@@ -3674,7 +3674,6 @@ code {
 .user-profile-popout {
   border-radius: var(--glass-radius);
   box-shadow: var(--glass-edge), var(--glass-drop-shadow);
-  backdrop-filter: var(--glass-filter);
 }
 .user-profile-popout:not(.custom-user-profile-theme)::before {
   content: "";
