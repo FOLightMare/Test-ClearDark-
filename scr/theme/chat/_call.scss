@@ -31,9 +31,16 @@
   border: none;
   border-radius: 4px;
 }
-#{c(call colorable)} {
+#{c(call colorable)},
+#{c(call fullRegionDropdownButton)} {
   &#{c(call disconnect)} {
     background: cv('color.danger');
+    border-color: transparent;
+    color: hsl(0, 0%, 100%);
+
+    &:hover {
+      background: hsl(from cv('color.danger') h s l / 0.8);
+    }
   }
 }
 
