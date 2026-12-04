@@ -8,7 +8,6 @@
 // NO NITRO PROFILE
 #{c(profile userPopout)} {
   @include glass-edge;
-  backdrop-filter: var(--glass-filter);
   &:not(#{c(profile customTheme)}) {
     &::before {
       content: '';
