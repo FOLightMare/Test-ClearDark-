@@ -1093,12 +1093,16 @@ code {
 
 .content_4TfzT5 {
   border: none;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--glass-tint));
+  border-radius: var(--glass-radius);
+  background: color-mix(in srgb, var(--hsl-input-shading), var(--hsl-main-color) var(--glass-tint));
   box-shadow: var(--glass-edge);
   backdrop-filter: var(--glass-filter);
-  width: fit-content;
-  padding: 3px 12px;
+  box-shadow: var(--glass-edge), 0 0 0 2px var(--hsl-input-border-shading);
+  flex: 0 0 auto !important;
+  width: max-content !important;
+  max-width: max-content !important;
+  margin-inline: auto !important;
+  padding: 4px 14px;
   text-align: center;
 }
 
