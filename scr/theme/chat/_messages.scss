@@ -484,11 +484,16 @@
   &:after { right: 0; }
 }
 
-// date in a glass pill, sitting between the two lines
+// date in a small glass card (same style as the chat input), between the two lines.
+// Discord stretches this element: its size is locked to its text.
 #{c(chat divider content)} {
-  @include glass($radius: 999px, $shadow: false);
-  width: fit-content;
-  padding: 3px 12px;
+  @include glass(cv('shading.input.bg'), var(--glass-radius), $shadow: false);
+  box-shadow: var(--glass-edge), 0 0 0 2px cv('shading.input.border');
+  flex: 0 0 auto !important;
+  width: max-content !important;
+  max-width: max-content !important;
+  margin-inline: auto !important;
+  padding: 4px 14px;
   text-align: center;
 }
 
