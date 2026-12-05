@@ -31,15 +31,20 @@
   border: none;
   border-radius: 4px;
 }
-#{c(call colorable)},
-#{c(call fullRegionDropdownButton)} {
+#{c(call colorable)} {
   &#{c(call disconnect)} {
     background: cv('color.danger');
-    border-color: transparent;
-    color: hsl(0, 0%, 100%);
+  }
+}
+// new hang up button (hang up + caret): Discord's colour is kept,
+// the theme's dark red only shows on the part that is hovered
+#{c(call fullRegionDropdownButton)}#{c(call disconnect)} {
+  > :is(button, [role='button']) {
+    border-radius: 8px;
+    transition: background-color 150ms ease;
 
     &:hover {
-      background: hsl(from cv('color.danger') h s l / 0.8);
+      background-color: cv('color.danger');
     }
   }
 }
