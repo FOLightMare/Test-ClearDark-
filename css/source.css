@@ -656,11 +656,12 @@ code {
   background: var(--hsl-danger-color);
 }
 
-.fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13 > :is(button, [role=button]) {
+.fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13 .colorable_K9Xq13.disconnect_K9Xq13 {
+  background-color: transparent;
   border-radius: 8px;
   transition: background-color 150ms ease;
 }
-.fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13 > :is(button, [role=button]):hover {
+.fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13 .colorable_K9Xq13.disconnect_K9Xq13:hover {
   background-color: var(--hsl-danger-color);
 }
 
