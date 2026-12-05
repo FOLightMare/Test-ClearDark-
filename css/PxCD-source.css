@@ -652,15 +652,16 @@ code {
   border-radius: 4px;
 }
 
-.colorable_K9Xq13.disconnect_K9Xq13,
-.fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13 {
+.colorable_K9Xq13.disconnect_K9Xq13 {
   background: var(--hsl-danger-color);
-  border-color: transparent;
-  color: hsl(0, 0%, 100%);
 }
-.colorable_K9Xq13.disconnect_K9Xq13:hover,
-.fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13:hover {
-  background: hsl(from var(--hsl-danger-color) h s l/0.8);
+
+.fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13 > :is(button, [role=button]) {
+  border-radius: 8px;
+  transition: background-color 150ms ease;
+}
+.fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13 > :is(button, [role=button]):hover {
+  background-color: var(--hsl-danger-color);
 }
 
 .wrapper_hbKzX7.minimum_hbKzX7 {
