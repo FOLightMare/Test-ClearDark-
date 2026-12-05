@@ -38,8 +38,11 @@
 }
 // new hang up button (hang up + caret): Discord's colour is kept,
 // the theme's dark red only shows on the part that is hovered
+// The two parts (hang up button + caret) are wrapped in divs and also carry
+// colorable + disconnect: they lose the dark red of the rule above until hovered.
 #{c(call fullRegionDropdownButton)}#{c(call disconnect)} {
-  > :is(button, [role='button']) {
+  #{c(call colorable)}#{c(call disconnect)} {
+    background-color: transparent;
     border-radius: 8px;
     transition: background-color 150ms ease;
 
