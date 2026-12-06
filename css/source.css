@@ -652,17 +652,18 @@ code {
   border-radius: 4px;
 }
 
+.fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13,
 .colorable_K9Xq13.disconnect_K9Xq13 {
-  background: var(--hsl-danger-color);
+  background-color: var(--hsl-danger-color);
+  border-color: transparent;
+  color: hsl(0, 0%, 100%);
 }
 
-.fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13 .colorable_K9Xq13.disconnect_K9Xq13 {
-  background-color: transparent;
-  border-radius: 8px;
+.colorable_K9Xq13.disconnect_K9Xq13 {
   transition: background-color 150ms ease;
 }
-.fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13 .colorable_K9Xq13.disconnect_K9Xq13:hover {
-  background-color: var(--hsl-danger-color);
+.colorable_K9Xq13.disconnect_K9Xq13:hover {
+  background-color: hsl(from var(--hsl-danger-color) h s calc(l + 10));
 }
 
 .wrapper_hbKzX7.minimum_hbKzX7 {
