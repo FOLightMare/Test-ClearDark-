@@ -1,7 +1,7 @@
 @use 'backend' as *;
 
 #{c(popouts autocomplete popout)} {
-  @include glass;
+  @include frost;
 }
 #{c(popouts autocomplete clickable)} {
   &[aria-disabled=false] {

@@ -1,7 +1,7 @@
 @use 'backend' as *;
 
 #{c(modals root)} {
-  @include glass(cv('shading.modal'), var(--glass-radius-large));
+  @include frost(cv('shading.modal'), var(--frost-radius-large));
 
   // modals that are meant to be see-through (image / video viewer...)
   &:is(#{c(modals rootNoBg)}, #{c(modals rootTransparent)}, #{c(modals imageViewer carouselModal)}) {

@@ -42,7 +42,7 @@
 // TOOLBAR
 #{c(chat buttonsWrapper)},
 #{c(chat popover)}#{c(chat popover)} {
-  @include glass($radius: var(--glass-radius), $shadow: false, $important: true);
+  @include frost($radius: var(--frost-radius), $shadow: false, $important: true);
 }
 
 // NO CHANNELS

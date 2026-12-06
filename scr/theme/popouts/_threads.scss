@@ -1,7 +1,7 @@
 @use 'backend' as *;
 
 #{c(popouts threads popoutBrowser)} {
-  @include glass;
+  @include frost;
 }
 #{c(popouts threads header)} {
   background: transparent;

@@ -1,7 +1,7 @@
 @use 'backend' as *;
 
 #{c(popouts apps popout)} {
-  @include glass;
+  @include frost;
 }
 #{c(popouts apps sectionRowsContainer)} {
   gap: 8px;
