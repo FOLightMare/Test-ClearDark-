@@ -653,7 +653,7 @@ code {
 }
 
 .colorable_K9Xq13.disconnect_K9Xq13 {
-  background-color: var(--danger-color);
+  background-color: var(--hsl-danger-color);
   transition: background-color 150ms ease;
 }
 .colorable_K9Xq13.disconnect_K9Xq13:hover {
@@ -664,7 +664,7 @@ code {
   background-color: var(--danger-color);
 }
 .fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13 .colorable_K9Xq13.disconnect_K9Xq13 {
-  background-color: transparent;
+  background-color: var(--hsl-danger-color);
 }
 .fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13 .colorable_K9Xq13.disconnect_K9Xq13:hover {
   background-color: var(--hsl-danger-color-hover);
