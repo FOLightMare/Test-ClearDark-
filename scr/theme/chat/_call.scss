@@ -32,20 +32,17 @@
   border-radius: 4px;
 }
 // HANG UP BUTTON (hang up + caret to stop watching a stream...)
-// frame and both parts in the theme's dark red, the hovered part gets lighter
-#{c(call fullRegionDropdownButton)}#{c(call disconnect)},
-#{c(call colorable)}#{c(call disconnect)} {
-  background-color: cv('color.danger');
-  border-color: transparent;
-  color: hsl(0, 0%, 100%);
+#{c(call fullRegionDropdownButton)}#{c(call disconnect)} {
+  background-color: var(--danger-color);
 }
 
+// both parts let the frame colour show, the hovered part gets the hover red
 #{c(call colorable)}#{c(call disconnect)} {
+  background-color: transparent;
   transition: background-color 150ms ease;
 
   &:hover {
-    // written as a raw string so Sass does not try to compute it (danger colour, +10% lightness)
-    background-color: #{'hsl(from var(--hsl-danger-color) h s calc(l + 10))'};
+    background-color: var(--hsl-danger-color-hover);
   }
 }
 
