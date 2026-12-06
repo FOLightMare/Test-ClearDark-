@@ -34,7 +34,7 @@
 // HANG UP / STOP WATCHING BUTTONS
 // standalone buttons (stop watching a stream...): dark red, hover red on hover
 #{c(call colorable)}#{c(call disconnect)} {
-  background-color: var(--danger-color);
+  background-color: cv('color.danger');
   transition: background-color 150ms ease;
 
   &:hover {
@@ -47,7 +47,7 @@
   background-color: var(--danger-color);
 
   #{c(call colorable)}#{c(call disconnect)} {
-    background-color: transparent;
+    background-color: cv('color.danger');
 
     &:hover {
       background-color: var(--hsl-danger-color-hover);
