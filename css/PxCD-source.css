@@ -51,25 +51,26 @@
 }
 
 :root {
-  --glass-blur: 12px;
-  --glass-saturation: 140%;
-  --glass-brightness: 1;
-  --glass-tint: 0%;
-  --glass-reflex: 0.6;
-  --glass-light-color: hsl(0, 0%, 100%);
-  --glass-light-angle: 225deg;
-  --glass-radius: 12px;
-  --glass-radius-large: 16px;
-  --glass-backdrop-blur: 4px;
-  --glass-filter: blur(var(--glass-blur)) saturate(var(--glass-saturation)) brightness(var(--glass-brightness));
-  --glass-lx: cos(var(--glass-light-angle));
-  --glass-ly: sin(var(--glass-light-angle));
-  --glass-edge: inset 0 0 0 1px hsl(from var(--glass-light-color) h s l / calc(var(--glass-reflex) * 0.12)), inset calc(var(--glass-lx) * -1.5px) calc(var(--glass-ly) * -1.5px) 1px -0.5px hsl(from var(--glass-light-color) h s l / calc(var(--glass-reflex) * 0.5)), inset calc(var(--glass-lx) * 1.5px) calc(var(--glass-ly) * 1.5px) 1px -0.5px hsl(from var(--glass-light-color) h s l / calc(var(--glass-reflex) * 0.18)), inset calc(var(--glass-lx) * 4px) calc(var(--glass-ly) * 6px) 10px -4px hsl(0 0% 0% / calc(var(--glass-reflex) * 0.45));
-  --glass-drop-shadow: 0 10px 30px hsl(0 0% 0% / 0.35);
+  --frost-blur: 12px;
+  --frost-saturation: 140%;
+  --frost-brightness: 1;
+  --frost-tint: 0%;
+  --frost-reflex: 0.6;
+  --frost-light-color: hsl(0, 0%, 100%);
+  --frost-light-angle: 225deg;
+  --frost-radius: 12px;
+  --frost-radius-large: 16px;
+  --frost-backdrop-blur: 4px;
+  --frost-filter: blur(var(--frost-blur)) saturate(var(--frost-saturation)) brightness(var(--frost-brightness));
+  --frost-filter-soft: blur(calc(var(--frost-blur) * 0.5)) saturate(var(--frost-saturation)) brightness(var(--frost-brightness));
+  --frost-lx: cos(var(--frost-light-angle));
+  --frost-ly: sin(var(--frost-light-angle));
+  --frost-edge: inset 0 0 0 1px hsl(from var(--frost-light-color) h s l / calc(var(--frost-reflex) * 0.12)), inset calc(var(--frost-lx) * -1.5px) calc(var(--frost-ly) * -1.5px) 1px -0.5px hsl(from var(--frost-light-color) h s l / calc(var(--frost-reflex) * 0.5)), inset calc(var(--frost-lx) * 1.5px) calc(var(--frost-ly) * 1.5px) 1px -0.5px hsl(from var(--frost-light-color) h s l / calc(var(--frost-reflex) * 0.18)), inset calc(var(--frost-lx) * 4px) calc(var(--frost-ly) * 6px) 10px -4px hsl(0 0% 0% / calc(var(--frost-reflex) * 0.45));
+  --frost-drop-shadow: 0 10px 30px hsl(0 0% 0% / 0.35);
 }
 
 .backdrop__78332 {
-  backdrop-filter: blur(var(--glass-backdrop-blur));
+  backdrop-filter: blur(var(--frost-backdrop-blur));
 }
 
 .button_9OQtot {
@@ -526,10 +527,10 @@ code {
 .wrapper_Z0MHyc,
 .popover_DpHsW6.popover_DpHsW6 {
   border: none !important;
-  border-radius: var(--glass-radius) !important;
-  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--glass-tint)) !important;
-  box-shadow: var(--glass-edge) !important;
-  backdrop-filter: var(--glass-filter) !important;
+  border-radius: var(--frost-radius) !important;
+  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--frost-tint)) !important;
+  box-shadow: var(--frost-edge) !important;
+  backdrop-filter: var(--frost-filter) !important;
 }
 
 .noChannel_RvzdCg {
@@ -550,7 +551,7 @@ code {
 
 .channelTextArea_2x8-Qn {
   border: none;
-  border-radius: var(--glass-radius);
+  border-radius: var(--frost-radius);
   position: relative;
   isolation: isolate;
   background: transparent;
@@ -563,16 +564,16 @@ code {
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: color-mix(in srgb, var(--hsl-input-shading), var(--hsl-main-color) var(--glass-tint));
-  box-shadow: var(--glass-edge);
-  backdrop-filter: var(--glass-filter);
+  background: color-mix(in srgb, var(--hsl-input-shading), var(--hsl-main-color) var(--frost-tint));
+  box-shadow: var(--frost-edge);
+  backdrop-filter: var(--frost-filter);
 }
 .channelTextArea_2x8-Qn::before {
-  box-shadow: var(--glass-edge), 0 0 0 2px var(--hsl-input-border-shading);
+  box-shadow: var(--frost-edge), 0 0 0 2px var(--hsl-input-border-shading);
   transition: box-shadow 200ms ease;
 }
 .channelTextArea_2x8-Qn:focus-within::before {
-  box-shadow: var(--glass-edge), 0 0 2px 2px var(--hsl-main-color);
+  box-shadow: var(--frost-edge), 0 0 2px 2px var(--hsl-main-color);
 }
 
 .stackedBars_2x8-Qn,
@@ -1100,11 +1101,11 @@ code {
 
 .content_4TfzT5 {
   border: none;
-  border-radius: var(--glass-radius);
-  background: color-mix(in srgb, var(--hsl-input-shading), var(--hsl-main-color) var(--glass-tint));
-  box-shadow: var(--glass-edge);
-  backdrop-filter: var(--glass-filter);
-  box-shadow: var(--glass-edge), 0 0 0 2px var(--hsl-input-border-shading);
+  border-radius: var(--frost-radius);
+  background: color-mix(in srgb, var(--hsl-input-shading), var(--hsl-main-color) var(--frost-tint));
+  box-shadow: var(--frost-edge);
+  backdrop-filter: var(--frost-filter);
+  box-shadow: var(--frost-edge), 0 0 0 2px var(--hsl-input-border-shading);
   flex: 0 0 auto !important;
   width: max-content !important;
   max-width: max-content !important;
@@ -2429,10 +2430,10 @@ code {
 
 :is(.root__KoJTP, .container_dvN-MP) {
   border: none;
-  border-radius: var(--glass-radius-large);
-  background: color-mix(in srgb, var(--hsl-modal-shading), var(--hsl-main-color) var(--glass-tint));
-  box-shadow: var(--glass-edge), var(--glass-drop-shadow);
-  backdrop-filter: var(--glass-filter);
+  border-radius: var(--frost-radius-large);
+  background: color-mix(in srgb, var(--hsl-modal-shading), var(--hsl-main-color) var(--frost-tint));
+  box-shadow: var(--frost-edge), var(--frost-drop-shadow);
+  backdrop-filter: var(--frost-filter);
 }
 :is(.root__KoJTP, .container_dvN-MP):is(.container_a1DYes, .forcedTransparency__8a837, .carouselModal_7QK1F9) {
   background: transparent !important;
@@ -3133,18 +3134,18 @@ code {
 
 .loadingPopout_W1M4B- {
   border: none;
-  border-radius: var(--glass-radius);
-  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--glass-tint));
-  box-shadow: var(--glass-edge), var(--glass-drop-shadow);
-  backdrop-filter: var(--glass-filter);
+  border-radius: var(--frost-radius);
+  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--frost-tint));
+  box-shadow: var(--frost-edge), var(--frost-drop-shadow);
+  backdrop-filter: var(--frost-filter);
 }
 
 .autocomplete_CAMiwx {
   border: none;
-  border-radius: var(--glass-radius);
-  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--glass-tint));
-  box-shadow: var(--glass-edge), var(--glass-drop-shadow);
-  backdrop-filter: var(--glass-filter);
+  border-radius: var(--frost-radius);
+  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--frost-tint));
+  box-shadow: var(--frost-edge), var(--frost-drop-shadow);
+  backdrop-filter: var(--frost-filter);
 }
 
 .clickable_CAMiwx[aria-disabled=false] .base_CAMiwx:hover {
@@ -3176,10 +3177,10 @@ code {
 
 .popout_uFkqU2, .popout_uFkqU2.popoutPositionTop_uFkqU2 {
   border: none;
-  border-radius: var(--glass-radius);
-  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--glass-tint));
-  box-shadow: var(--glass-edge), var(--glass-drop-shadow);
-  backdrop-filter: var(--glass-filter);
+  border-radius: var(--frost-radius);
+  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--frost-tint));
+  box-shadow: var(--frost-edge), var(--frost-drop-shadow);
+  backdrop-filter: var(--frost-filter);
 }
 
 .option_uFkqU2 {
@@ -3218,10 +3219,10 @@ code {
 
 .container_uTMZTY {
   border: none;
-  border-radius: var(--glass-radius);
-  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--glass-tint));
-  box-shadow: var(--glass-edge), var(--glass-drop-shadow);
-  backdrop-filter: var(--glass-filter);
+  border-radius: var(--frost-radius);
+  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--frost-tint));
+  box-shadow: var(--frost-edge), var(--frost-drop-shadow);
+  backdrop-filter: var(--frost-filter);
 }
 
 .header_LSviKk {
@@ -3259,7 +3260,7 @@ code {
 
 .menu_M3qk4j {
   border: none;
-  border-radius: var(--glass-radius);
+  border-radius: var(--frost-radius);
   position: relative;
   isolation: isolate;
   background: transparent;
@@ -3272,9 +3273,9 @@ code {
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--glass-tint));
-  box-shadow: var(--glass-edge), var(--glass-drop-shadow);
-  backdrop-filter: var(--glass-filter);
+  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--frost-tint));
+  box-shadow: var(--frost-edge), var(--frost-drop-shadow);
+  backdrop-filter: var(--frost-filter);
 }
 
 .colorDefault_M3qk4j.focused_M3qk4j {
@@ -3346,10 +3347,10 @@ code {
 
 .contentWrapper_58b0l2 {
   border: none;
-  border-radius: var(--glass-radius);
-  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--glass-tint));
-  box-shadow: var(--glass-edge), var(--glass-drop-shadow);
-  backdrop-filter: var(--glass-filter);
+  border-radius: var(--frost-radius);
+  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--frost-tint));
+  box-shadow: var(--frost-edge), var(--frost-drop-shadow);
+  backdrop-filter: var(--frost-filter);
 }
 
 .inspector_1bDrGE {
@@ -3442,10 +3443,10 @@ code {
 
 .messagesPopoutWrap_6bgemo {
   border: none;
-  border-radius: var(--glass-radius);
-  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--glass-tint));
-  box-shadow: var(--glass-edge), var(--glass-drop-shadow);
-  backdrop-filter: var(--glass-filter);
+  border-radius: var(--frost-radius);
+  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--frost-tint));
+  box-shadow: var(--frost-edge), var(--frost-drop-shadow);
+  backdrop-filter: var(--frost-filter);
 }
 
 .header_6bgemo,
@@ -3460,10 +3461,10 @@ code {
 
 .container_cbVzxY {
   border: none;
-  border-radius: var(--glass-radius);
-  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--glass-tint));
-  box-shadow: var(--glass-edge), var(--glass-drop-shadow);
-  backdrop-filter: var(--glass-filter);
+  border-radius: var(--frost-radius);
+  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--frost-tint));
+  box-shadow: var(--frost-edge), var(--frost-drop-shadow);
+  backdrop-filter: var(--frost-filter);
 }
 
 .calendarPicker_7yAVe6 .react-datepicker {
@@ -3495,10 +3496,10 @@ code {
 
 .browser_l-3BKx {
   border: none;
-  border-radius: var(--glass-radius);
-  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--glass-tint));
-  box-shadow: var(--glass-edge), var(--glass-drop-shadow);
-  backdrop-filter: var(--glass-filter);
+  border-radius: var(--frost-radius);
+  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--frost-tint));
+  box-shadow: var(--frost-edge), var(--frost-drop-shadow);
+  backdrop-filter: var(--frost-filter);
 }
 
 .header_c0tu5x {
@@ -3530,10 +3531,10 @@ code {
 
 .contentWrapper_Z0Mo0M {
   border: none;
-  border-radius: var(--glass-radius);
-  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--glass-tint));
-  box-shadow: var(--glass-edge), var(--glass-drop-shadow);
-  backdrop-filter: var(--glass-filter);
+  border-radius: var(--frost-radius);
+  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--frost-tint));
+  box-shadow: var(--frost-edge), var(--frost-drop-shadow);
+  backdrop-filter: var(--frost-filter);
 }
 
 .sectionRowsContentContainer_OfZRPz {
@@ -3683,8 +3684,8 @@ code {
 }
 
 .user-profile-popout {
-  border-radius: var(--glass-radius);
-  box-shadow: var(--glass-edge), var(--glass-drop-shadow);
+  border-radius: var(--frost-radius);
+  box-shadow: var(--frost-edge), var(--frost-drop-shadow);
 }
 .user-profile-popout:not(.custom-user-profile-theme)::before {
   content: "";
@@ -3694,7 +3695,7 @@ code {
   background: var(--user-popout-image) var(--user-popout-position)/var(--user-popout-size) no-repeat;
   background-attachment: var(--user-popout-attachment);
   filter: var(--user-popout-filter);
-  border-radius: var(--glass-radius);
+  border-radius: var(--frost-radius);
   z-index: -1;
 }
 
@@ -3706,7 +3707,7 @@ code {
   background: var(--user-modal-image) var(--user-modal-position)/var(--user-modal-size) no-repeat;
   background-attachment: var(--user-modal-attachment);
   filter: var(--user-modal-filter);
-  border-radius: var(--glass-radius-large);
+  border-radius: var(--frost-radius-large);
   z-index: -1;
 }
 
@@ -3828,10 +3829,22 @@ code {
 
 .container_FNEkcu {
   border: none !important;
-  border-radius: var(--custom-application-widget-card-radius, var(--glass-radius)) !important;
-  background: color-mix(in srgb, var(--hsl-card-shading), var(--hsl-main-color) var(--glass-tint)) !important;
-  box-shadow: var(--glass-edge) !important;
-  backdrop-filter: var(--glass-filter) !important;
+  border-radius: var(--custom-application-widget-card-radius, var(--frost-radius)) !important;
+  background: color-mix(in srgb, var(--hsl-card-shading), var(--hsl-main-color) var(--frost-tint)) !important;
+  box-shadow: var(--frost-edge) !important;
+  backdrop-filter: var(--frost-filter) !important;
+}
+
+.user-profile-popout.custom-profile-frame {
+  border: none !important;
+  border-radius: var(--frost-radius) !important;
+  background: color-mix(in srgb, var(--hsl-input-shading), var(--hsl-main-color) var(--frost-tint)) !important;
+  box-shadow: var(--frost-edge) !important;
+  backdrop-filter: var(--frost-filter) !important;
+  backdrop-filter: var(--frost-filter-soft) !important;
+}
+.user-profile-popout.custom-profile-frame::before {
+  display: none !important;
 }
 
 .outer_P1YEjQ:not(.custom-user-profile-theme) .role_dfa8b6 {
@@ -3908,10 +3921,10 @@ code {
 
 .container_aTnRjo {
   border: none;
-  border-radius: var(--glass-radius);
-  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--glass-tint));
-  box-shadow: var(--glass-edge), var(--glass-drop-shadow);
-  backdrop-filter: var(--glass-filter);
+  border-radius: var(--frost-radius);
+  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--frost-tint));
+  box-shadow: var(--frost-edge), var(--frost-drop-shadow);
+  backdrop-filter: var(--frost-filter);
 }
 
 .cardPrimary_qCN-Ri {
@@ -3969,10 +3982,10 @@ code {
 
 .customColorPicker_BorJ2C {
   border: none;
-  border-radius: var(--glass-radius);
-  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--glass-tint));
-  box-shadow: var(--glass-edge), var(--glass-drop-shadow);
-  backdrop-filter: var(--glass-filter);
+  border-radius: var(--frost-radius);
+  background: color-mix(in srgb, var(--hsl-popout-shading), var(--hsl-main-color) var(--frost-tint));
+  box-shadow: var(--frost-edge), var(--frost-drop-shadow);
+  backdrop-filter: var(--frost-filter);
 }
 
 .standardSidebarView_jnk11m {
@@ -4519,10 +4532,10 @@ code {
 
 .panels_pog62O {
   border: none;
-  border-radius: 0 var(--glass-radius) var(--glass-radius) 0;
-  background: color-mix(in srgb, hsl(from var(--hsl-background-shading) h s l/calc(var(--background-shading-percent) * 0.5)), var(--hsl-main-color) var(--glass-tint));
-  box-shadow: var(--glass-edge);
-  backdrop-filter: var(--glass-filter);
+  border-radius: 0 var(--frost-radius) var(--frost-radius) 0;
+  background: color-mix(in srgb, hsl(from var(--hsl-background-shading) h s l/calc(var(--background-shading-percent) * 0.5)), var(--hsl-main-color) var(--frost-tint));
+  box-shadow: var(--frost-edge);
+  backdrop-filter: var(--frost-filter);
   box-shadow: none;
   width: 100%;
   left: 0;
@@ -4971,6 +4984,7 @@ code {
   --hsl-success-color: hsl(from var(--success-color) h calc(var(--saturation-factor, 1) * s) l/alpha);
   --hsl-warning-color: hsl(from var(--warning-color) h calc(var(--saturation-factor, 1) * s) l/alpha);
   --hsl-danger-color: hsl(from var(--danger-color) h calc(var(--saturation-factor, 1) * s) l/alpha);
+  --hsl-danger-color-hover: hsl(0, 71%, 39%);
   --hsl-info-color: hsl(from var(--info-color) h calc(var(--saturation-factor, 1) * s) l/alpha);
   --hsl-online-color: hsl(from var(--online-color) h calc(var(--saturation-factor, 1) * s) l/alpha);
   --hsl-idle-color: hsl(from var(--idle-color) h calc(var(--saturation-factor, 1) * s) l/alpha);
