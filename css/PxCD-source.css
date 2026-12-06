@@ -652,15 +652,21 @@ code {
   border-radius: 4px;
 }
 
-.fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13 {
-  background-color: var(--danger-color);
-}
-
 .colorable_K9Xq13.disconnect_K9Xq13 {
-  background-color: transparent;
+  background-color: var(--danger-color);
   transition: background-color 150ms ease;
 }
 .colorable_K9Xq13.disconnect_K9Xq13:hover {
+  background-color: var(--hsl-danger-color-hover);
+}
+
+.fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13 {
+  background-color: var(--danger-color);
+}
+.fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13 .colorable_K9Xq13.disconnect_K9Xq13 {
+  background-color: transparent;
+}
+.fullRegionDropdownButton_K9Xq13.disconnect_K9Xq13 .colorable_K9Xq13.disconnect_K9Xq13:hover {
   background-color: var(--hsl-danger-color-hover);
 }
 
