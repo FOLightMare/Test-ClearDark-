@@ -31,24 +31,21 @@
   border: none;
   border-radius: 4px;
 }
-#{c(call colorable)} {
-  &#{c(call disconnect)} {
-    background: cv('color.danger');
-  }
+// HANG UP BUTTON (hang up + caret to stop watching a stream...)
+// frame and both parts in the theme's dark red, the hovered part gets lighter
+#{c(call fullRegionDropdownButton)}#{c(call disconnect)},
+#{c(call colorable)}#{c(call disconnect)} {
+  background-color: cv('color.danger');
+  border-color: transparent;
+  color: hsl(0, 0%, 100%);
 }
-// new hang up button (hang up + caret): Discord's colour is kept,
-// the theme's dark red only shows on the part that is hovered
-// The two parts (hang up button + caret) are wrapped in divs and also carry
-// colorable + disconnect: they lose the dark red of the rule above until hovered.
-#{c(call fullRegionDropdownButton)}#{c(call disconnect)} {
-  #{c(call colorable)}#{c(call disconnect)} {
-    background-color: transparent;
-    border-radius: 8px;
-    transition: background-color 150ms ease;
 
-    &:hover {
-      background-color: cv('color.danger');
-    }
+#{c(call colorable)}#{c(call disconnect)} {
+  transition: background-color 150ms ease;
+
+  &:hover {
+    // written as a raw string so Sass does not try to compute it (danger colour, +10% lightness)
+    background-color: #{'hsl(from var(--hsl-danger-color) h s calc(l + 10))'};
   }
 }
 
