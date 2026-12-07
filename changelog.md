@@ -2,7 +2,7 @@
 
 ## Changelog
 
-### Version 3.0.0 (MM/DD/2026)
+### Version 3.0.0 (12/07/2026)
 
 #### **Legacy Support Notice:** Versions of the theme lower than **version 3.0.0** are no longer supported. A warning banner will appear if your theme is out of date. Please download the latest `.theme.css` file to keep everything working.
 
