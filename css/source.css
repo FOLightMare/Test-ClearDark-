@@ -4959,6 +4959,19 @@ code {
   color: var(--interactive-text-active);
 }
 
+.searchBar_u88IQl > button {
+  border: none !important;
+  border-radius: var(--frost-radius) !important;
+  background: color-mix(in srgb, var(--hsl-input-shading), var(--hsl-main-color) var(--frost-tint)) !important;
+  box-shadow: var(--frost-edge) !important;
+  backdrop-filter: var(--frost-filter) !important;
+  box-shadow: var(--frost-edge), 0 0 0 2px var(--hsl-input-border-shading) !important;
+  transition: box-shadow 200ms ease;
+}
+.searchBar_u88IQl > button:hover {
+  box-shadow: var(--frost-edge), 0 0 0 2px var(--hsl-main-color) !important;
+}
+
 .sidebar_pog62O {
   background: transparent;
 }
