@@ -1,5 +1,5 @@
 @charset "UTF-8";
-/*! ClearDark+ v2.4.0 by Lighty.Jr */
+/*! ClearDark+ v3.0.0 by Lighty.Jr */
 @keyframes cv-channel-select {
   from {
     right: 100%;
@@ -4980,7 +4980,7 @@ code {
 }
 
 :root {
-  --latest-stable-version: "2.4.0";
+  --latest-stable-version: "3.0.0";
   --latest-stable-version-s: "2.4.0-S";
 }
 
