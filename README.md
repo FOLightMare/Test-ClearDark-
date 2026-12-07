@@ -11,7 +11,7 @@
 ## New version : ClearDark+ v3.0.0
 Discord gets a sleek, frosted upgrade with ClearDark+ V3! Still clear, dark and full of life, now with frosted glass everywhere, message cards that fit their content and a brand new look.
 
-* Check out the changelog : [Changelog](https://github.com/FO-Lighty/ClearDark-Plus/blob/main/changelog.md)
+* Check out the changelog : [Changelog](changelog.md)
 
 ### What's new in v3.0.0
 - **Frost** — a frosted glass system (blur, light reflections on the edges, soft shadow) on popouts, context menus, modals, the settings window, the chat input, the hover toolbar, the date separators, the profile widgets and more. Everything can be tuned or turned off from the [Frost](#frost) variables.
