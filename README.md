@@ -1,12 +1,25 @@
 # ClearDark+ v2
-#### **V2 has Arrived! The Translucent Dark Glass Theme You've Been Waiting For!**
+### **V2 has Arrived! The Translucent Dark Glass Theme You've Been Waiting For!**
 
-<br/>
+-------------------------------------------------------------------------
 
-## New version : ClearDark+ v2.3.2
+> [!IMPORTANT]
+> ### Legacy Support Notice: Versions of the theme lower than version 2.4.0 are no longer supported. A warning banner will now appear if your theme is out of date. Please ensure you are using the latest version for continued compatibility.
+
+-------------------------------------------------------------------------
+
+## New version : ClearDark+ v2.5.0
 Discord gets a sleek, luminous upgrade with the Translucent Dark Glass V2! It's clear, dark, and full of life, creating a modern and cheerful space for all your chats.
 
-* Check out the changelog : [Changelog v2.3.2](https://fo-lighty.github.io/ClearDark-Plus/changelog)
+* Check out the changelog : [Changelog](https://github.com/FO-Lighty/ClearDark-Plus/blob/main/changelog.md)
+
+### What's new in v2.5.0
+- **Frost** — a frosted glass system (blur, light reflections on the edges, soft shadow) on popouts, context menus, modals, the settings window, the chat input, the hover toolbar, the date separators, the profile widgets and more. Everything can be tuned or turned off from the [Frost](#frost) variables.
+- **Message cards that fit their content** — cards follow the size of the text, the username and the time instead of always taking the full width. Can be switched back to full width with [`--message-width`](#message-color-settings).
+- **Adaptive hover toolbar** — on short messages the toolbar (reactions, reply, forward…) sits next to the card; on long messages it sits on the card's top corner, so it never hides the username or goes under the member list.
+- **New background and colours** — Kame House background with a matching accent palette (blue accent, orange mentions, softer reds).
+- **Quest tiles** in the accent colours, **frosted profile cards and profile frames**, a frosted **"Find or start a conversation"** button.
+- **Fixes after Discord updates** — avatar decorations, reply layout, jump-to-message flash, image viewer, hang up / stop watching buttons.
 
 #### **CSS link**
 
@@ -58,6 +71,10 @@ I created this theme to share my knowledge and skills with everyone.<br/>
 <br/>
 Accessible, practical, and customizable are my guiding principles for this V2 of the project. A contrast adaptation has been made to meet the needs of some users (yes, I did this for you, those who use Discord's light theme).
 
+### Credits
+- Based on the structure of [ClearVision-v7](https://github.com/ClearVision/ClearVision-v7).
+- Some message layout ideas inspired by [Translucence](https://github.com/CapnKitten/Translucence) by CapnKitten.
+
 ### Installation
 Installation of BetterDiscord :
 - Download the installer on the official website (https://betterdiscord.app)
@@ -76,12 +93,31 @@ Installing betterdiscord themes is really easy!
 
 ## Variables
 
+All the variables below are at the top of the ```.theme.css``` file. Change a value, save the file and Discord updates the theme right away.
+
+> [!TIP]
+> ### 🔧 Feature settings
+> Most variables change a colour or a size. The ones marked with 🔧 change **how a feature behaves** (turn it on or off, switch a layout…). They stay in their own section below, here is a shortcut to them:
+>
+> | Variable | What it changes | Section |
+> |---|---|---|
+> | `--message-width` | `fit-content`: message cards follow their content / `auto`: full width cards | [Message Color Settings](#message-color-settings) |
+> | `--message-max-width` | Maximum width of the message cards (`100%` = no limit, e.g. `70%` or `800px`) | [Message Color Settings](#message-color-settings) |
+> | `--message-toolbar-space` | When the hover toolbar moves from the side of a card to its top corner | [Message Color Settings](#message-color-settings) |
+> | `--frost-blur` | Blur behind popouts, menus and modals (`0px` turns the blur off) | [Frost](#frost) |
+> | `--frost-reflex` | Light reflections on the frost edges (`0` turns them off) | [Frost](#frost) |
+> | `--frost-tint` | Tints the frost with the main color (`0%` = theme shading only) | [Frost](#frost) |
+> | `--frost-backdrop-blur` | Blur of the app behind an open modal (`0px` turns it off) | [Frost](#frost) |
+> | `--background-shading-percent` | How much the background image is darkened (`0` = no shading) | [App Background](#app-background) |
+
 ### Accent Colors
-- `--main-color` - The **main accent color** (hex, rgb or hsl). Default: `#618098`
-- `--hover-color` - The **hover accent color** (hex, rgb or hsl). Default: `#8199ad`
+- `--main-color` - The **main accent color** (hex, rgb or hsl). Default: `#3b5cab`
+- `--hover-color` - The **hover accent color** (hex, rgb or hsl). Default: `#7d91c4`
 - `--success-color` - The **positive accent color** (hex, rgb or hsl). Default: `#43b581`
-- `--danger-color` - The **danger accent color** (hex, rgb or hsl). Default: `#982929`
+- `--danger-color` - The **danger accent color** (hex, rgb or hsl). Default: `#c55e6d`
+- `--hsl-danger-color-hover` - The **danger accent color when hovered** (hang up, stop watching…) (hex, rgb or hsl). Default: `#67567a`
 - `--accent-text-color` - The **accent text color** (hex, rgb or hsl). Default: `hsl(216,17%,94%)`
+- `--darker-main-color` - The **darker main accent color** (hex, rgb or hsl). Default: `#060809`
 
 ### Status Colors
 - `--online-color` - The **online status color** (hex, rgb or hsl). Default: `#43b581`
@@ -91,8 +127,8 @@ Installing betterdiscord themes is really easy!
 - `--offline-color` - The **offline/invisible status color** (hex, rgb or hsl). Default: `#808080`
 
 ### App Background
-- `--background-shading-percent` - The **app background shading amount** (0 for complete smoothness). Default: `100%`
-- `--background-image` - The **app background image** (link must be HTTPS). Default: `url(https://fo-lighty.github.io/ClearDark-Plus/assets/images/Samurai.jpeg)`
+- 🔧 `--background-shading-percent` - The **app background shading amount** (0 for complete smoothness). Default: `100%`
+- `--background-image` - The **app background image** (link must be HTTPS). Default: `url(https://fo-lighty.github.io/ClearDark-Plus/assets/images/kame_house_dragon.jpg)`
 - `--background-position` - The **app background position**. Default: `center`
 - `--background-size` - The **app background size** (px). Default: `cover`
 - `--background-attachment` - The **app background attachment**. Default: `fixed`
@@ -109,8 +145,8 @@ Installing betterdiscord themes is really easy!
 - `--user-popout-attachment` - The **user popout background attachment**. Default: `var(--background-attachment)`
 - `--user-popout-filter` - The **user popout background adjustments** (ex: blur, saturation, brightness). Default: `var(--background-filter)`
 
-### Reply HSL Color Settings
-- `--reply-accent` - The **reply accent color** (hex, rgb or hsl). Default: `#738292`
+### Reply Color Settings
+- `--reply-accent` - The **reply accent color** (hex, rgb or hsl). Also used for the end of the quest tiles gradient. Default: `#726086`
 
 ### Card Settings
 - `--card-color` - The **background color of the cards**. Default: `hsl(0,0%,0%,0.4)`
@@ -119,8 +155,21 @@ Installing betterdiscord themes is really easy!
 - `--card-radius` - The **border radius of the cards**. Default: `10px`
 - `--card-header-shadow` - The **box-shadow for the card header**. Default: `0px 3px 9px 0px hsl(0,0%,0%,0.25)`
 
-### Mention HSL Color Settings
-- `--mention-color` - The **mention color**. Default: `var(--main-color)`
+### Frost
+The frosted glass used on popouts, menus, modals, the settings window, the chat input and more.
+- 🔧 `--frost-blur` - The **blur behind the frost** (0px to turn the blur off). Default: `12px`
+- `--frost-saturation` - The **colours seen through the frost** (100% = unchanged). Default: `140%`
+- `--frost-brightness` - The **brightness seen through the frost** (below 1 = darker). Default: `1`
+- 🔧 `--frost-tint` - **How much of the main color tints the frost** (0% = theme shading only). Default: `0%`
+- 🔧 `--frost-reflex` - The **strength of the light reflections** on the frost edges (0 to turn them off). Default: `0.6`
+- `--frost-light-color` - The **color of the reflections** (hex, rgb or hsl). Default: `hsl(0, 0%, 100%)`
+- `--frost-light-angle` - **Where the light comes from**: `225deg` top-left, `270deg` top, `315deg` top-right. Default: `225deg`
+- `--frost-radius` - The **corners** of popouts, menus and the chat input. Default: `12px`
+- `--frost-radius-large` - The **corners** of modals and the settings window. Default: `16px`
+- 🔧 `--frost-backdrop-blur` - The **blur of the app behind an open modal** (0px to turn it off). Default: `4px`
+
+### Mention Color Settings
+- `--mention-color` - The **mention color**. Default: `#e1986e`
 - `--mention-opacity` - The **opacity of the mention color**. Default: `1`
 
 ### Message Color Settings
@@ -129,6 +178,9 @@ Installing betterdiscord themes is really easy!
 - `--message-radius` - The **border-radius of the messages**. Default: `10px`
 - `--message-padding-top` - The **top padding of the messages**. Default: `8px`
 - `--message-padding-side` - The **side padding of the messages**. Default: `8px`
+- 🔧 `--message-width` - The **width of the message cards**: `fit-content` = the card follows the text, username and time / `auto` = full width. Default: `fit-content`
+- 🔧 `--message-max-width` - The **maximum width of the message cards**, e.g. `70%` or `800px` (100% = no limit). Default: `100%`
+- 🔧 `--message-toolbar-space` - With `fit-content` cards: the **approximate width of the hover toolbar**. When there is less free room on the right of a card, the toolbar goes on its top corner. Default: `240px`
 
 ### User Modal Background
 - `--user-modal-image` - The **user modal background image** (link must be HTTPS) (not applied to Nitro users). Default: `var(--background-image)`
@@ -146,13 +198,23 @@ Installing betterdiscord themes is really easy!
 - `--code-font` - The **font** for codeblocks (font must be installed). Default: `Consolas, "gg mono", "Liberation Mono", Menlo, Courier, monospace`
 
 ### Channel Colors
-- `--channel-normal` - The **channel text color**. Default: `var(--interactive-normal)`
+- `--channel-normal` - The **channel text color**. Default: `var(--interactive-text-default)`
 - `--channel-muted` - The **muted channel text color**. Default: `var(--interactive-muted)`
-- `--channel-hover` - The **hovered channel text color**. Default: `var(--interactive-hover)`
-- `--channel-selected` - The **selected channel text color**. Default: `var(--interactive-active)`
+- `--channel-hover` - The **hovered channel text color**. Default: `var(--interactive-text-hover)`
+- `--channel-selected` - The **selected channel text color**. Default: `var(--interactive-text-active)`
 - `--channel-selected-bg` - The **selected channel background**. Default: `var(--main-color)`
 - `--channel-unread` - The **unread channel text color**. Default: `var(--main-color)`
 - `--channel-unread-hover` - The **unread channel hover color**. Default: `var(--hover-color)`
 
 ### Accessibility
 - `--focus-color` - The **outline** when pressing the TAB key. Default: `var(--main-color)`
+
+### Theme Specific Shading
+Each Discord theme (Light, Ash, Dark, Onyx) has its own shading block at the bottom of the ```.theme.css``` file, with these variables:
+- `--background-shading` - The **app background shading color**.
+- `--card-shading` - The **cards background shading color**.
+- `--popout-shading` - The **popouts background shading color** (also the tint of the frost).
+- `--modal-shading` - The **modals background shading color**.
+- `--input-shading` - The **inputs background shading color** (also the tint of the frosted chat input).
+- `--normal-text` - The **text color**.
+- `--muted-text` - The **muted text color**.
