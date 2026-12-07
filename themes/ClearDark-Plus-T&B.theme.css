@@ -66,7 +66,7 @@
   --frost-radius-large: 16px; /* corners of modals and settings [default: 16px] */
   --frost-backdrop-blur: 4px; /* blur of the app behind an open modal (0px to turn it off) [default: 4px] */
   /* MENTION HSL COLOR SETTINGS */
-  --mention-color: #faa97a; /* The mention color [default: #faa97a]. */
+  --mention-color: #e1986e; /* The mention color [default: #e1986e]. */
   --mention-opacity: 1; /* The opacity of the mention color [default: 1]. */
   /* MESSAGE COLOR SETTINGS */
   --message-color: hsl(0,0%,0%,0.4); /* The background color of a message [default: hsl(0,0%,0%,0.4)]. */
