@@ -50,7 +50,7 @@
 
     - **Frost mixins:** New `frost` and `frost-edge` mixins and a `_frost.scss` file, so any surface can be frosted with one line.
 
-    - **Direct deployment:** The `builder.yml` workflow now builds the CSS and deploys GitHub Pages itself, so the theme is live as soon as the build ends (no more one-update delay).
+    - **Direct deployment:** The `builder.yml` workflow now builds the CSS and GitHub Pages itself, so the theme is live as soon as the build ends (no more one-update delay).
 
     - **Website:** Added a home page to the GitHub Pages site.
 
