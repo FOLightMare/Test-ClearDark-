@@ -18,8 +18,6 @@ Discord gets a sleek, frosted upgrade with ClearDark+ V3! Still clear, dark and 
 - **Message cards that fit their content** — cards follow the size of the text, the username and the time instead of always taking the full width. Can be switched back to full width with [`--message-width`](#message-color-settings).
 - **Adaptive hover toolbar** — on short messages the toolbar (reactions, reply, forward…) sits next to the card; on long messages it sits on the card's top corner, so it never hides the username or goes under the member list.
 - **New background and colours** — Kame House background with a matching accent palette (blue accent, orange mentions, softer reds).
-- **Quest tiles** in the accent colours, **frosted profile cards and profile frames**, a frosted **"Find or start a conversation"** button.
-- **Fixes after Discord updates** — avatar decorations, reply layout, jump-to-message flash, image viewer, hang up / stop watching buttons.
 
 #### **CSS link**
 
@@ -72,8 +70,7 @@ I created this theme to share my knowledge and skills with everyone.<br/>
 Accessible, practical, and customizable are my guiding principles for this V3 of the project. A contrast adaptation has been made to meet the needs of some users (yes, I did this for you, those who use Discord's light theme).
 
 ### Credits
-- Based on the structure of [ClearVision-v7](https://github.com/ClearVision/ClearVision-v7).
-- Some message layout ideas inspired by [Translucence](https://github.com/CapnKitten/Translucence) by CapnKitten.
+- Some layout ideas inspired by [Translucence](https://github.com/CapnKitten/Translucence) by CapnKitten in it early development.
 
 ### Installation
 Installation of BetterDiscord :
@@ -103,12 +100,6 @@ All the variables below are at the top of the ```.theme.css``` file. Change a va
 > |---|---|---|
 > | `--message-width` | `fit-content`: message cards follow their content / `auto`: full width cards | [Message Color Settings](#message-color-settings) |
 > | `--message-max-width` | Maximum width of the message cards (`100%` = no limit, e.g. `70%` or `800px`) | [Message Color Settings](#message-color-settings) |
-> | `--message-toolbar-space` | When the hover toolbar moves from the side of a card to its top corner | [Message Color Settings](#message-color-settings) |
-> | `--frost-blur` | Blur behind popouts, menus and modals (`0px` turns the blur off) | [Frost](#frost) |
-> | `--frost-reflex` | Light reflections on the frost edges (`0` turns them off) | [Frost](#frost) |
-> | `--frost-tint` | Tints the frost with the main color (`0%` = theme shading only) | [Frost](#frost) |
-> | `--frost-backdrop-blur` | Blur of the app behind an open modal (`0px` turns it off) | [Frost](#frost) |
-> | `--background-shading-percent` | How much the background image is darkened (`0` = no shading) | [App Background](#app-background) |
 
 ### Accent Colors
 - `--main-color` - The **main accent color** (hex, rgb or hsl). Default: `#3b5cab`
@@ -127,7 +118,7 @@ All the variables below are at the top of the ```.theme.css``` file. Change a va
 - `--offline-color` - The **offline/invisible status color** (hex, rgb or hsl). Default: `#808080`
 
 ### App Background
-- 🔧 `--background-shading-percent` - The **app background shading amount** (0 for complete smoothness). Default: `100%`
+- `--background-shading-percent` - The **app background shading amount** (0 for complete smoothness). Default: `100%`
 - `--background-image` - The **app background image** (link must be HTTPS). Default: `url(https://fo-lighty.github.io/ClearDark-Plus/assets/images/kame_house_dragon.jpg)`
 - `--background-position` - The **app background position**. Default: `center`
 - `--background-size` - The **app background size** (px). Default: `cover`
@@ -157,16 +148,16 @@ All the variables below are at the top of the ```.theme.css``` file. Change a va
 
 ### Frost
 The frosted glass used on popouts, menus, modals, the settings window, the chat input and more.
-- 🔧 `--frost-blur` - The **blur behind the frost** (0px to turn the blur off). Default: `12px`
+- `--frost-blur` - The **blur behind the frost** (0px to turn the blur off). Default: `12px`
 - `--frost-saturation` - The **colours seen through the frost** (100% = unchanged). Default: `140%`
 - `--frost-brightness` - The **brightness seen through the frost** (below 1 = darker). Default: `1`
-- 🔧 `--frost-tint` - **How much of the main color tints the frost** (0% = theme shading only). Default: `0%`
-- 🔧 `--frost-reflex` - The **strength of the light reflections** on the frost edges (0 to turn them off). Default: `0.6`
+- `--frost-tint` - **How much of the main color tints the frost** (0% = theme shading only). Default: `0%`
+- `--frost-reflex` - The **strength of the light reflections** on the frost edges (0 to turn them off). Default: `0.6`
 - `--frost-light-color` - The **color of the reflections** (hex, rgb or hsl). Default: `hsl(0, 0%, 100%)`
 - `--frost-light-angle` - **Where the light comes from**: `225deg` top-left, `270deg` top, `315deg` top-right. Default: `225deg`
 - `--frost-radius` - The **corners** of popouts, menus and the chat input. Default: `12px`
 - `--frost-radius-large` - The **corners** of modals and the settings window. Default: `16px`
-- 🔧 `--frost-backdrop-blur` - The **blur of the app behind an open modal** (0px to turn it off). Default: `4px`
+- `--frost-backdrop-blur` - The **blur of the app behind an open modal** (0px to turn it off). Default: `4px`
 
 ### Mention Color Settings
 - `--mention-color` - The **mention color**. Default: `#e1986e`
@@ -180,7 +171,7 @@ The frosted glass used on popouts, menus, modals, the settings window, the chat 
 - `--message-padding-side` - The **side padding of the messages**. Default: `8px`
 - 🔧 `--message-width` - The **width of the message cards**: `fit-content` = the card follows the text, username and time / `auto` = full width. Default: `fit-content`
 - 🔧 `--message-max-width` - The **maximum width of the message cards**, e.g. `70%` or `800px` (100% = no limit). Default: `100%`
-- 🔧 `--message-toolbar-space` - With `fit-content` cards: the **approximate width of the hover toolbar**. When there is less free room on the right of a card, the toolbar goes on its top corner. Default: `240px`
+- `--message-toolbar-space` - With `fit-content` cards: the **approximate width of the hover toolbar**. When there is less free room on the right of a card, the toolbar goes on its top corner. Default: `240px`
 
 ### User Modal Background
 - `--user-modal-image` - The **user modal background image** (link must be HTTPS) (not applied to Nitro users). Default: `var(--background-image)`
