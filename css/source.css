@@ -4984,7 +4984,7 @@ code {
   --hsl-success-color: hsl(from var(--success-color) h calc(var(--saturation-factor, 1) * s) l/alpha);
   --hsl-warning-color: hsl(from var(--warning-color) h calc(var(--saturation-factor, 1) * s) l/alpha);
   --hsl-danger-color: hsl(from var(--danger-color) h calc(var(--saturation-factor, 1) * s) l/alpha);
-  --hsl-danger-color-hover: hsl(0, 71%, 39%);
+  --hsl-danger-color-hover: #67567a;
   --hsl-info-color: hsl(from var(--info-color) h calc(var(--saturation-factor, 1) * s) l/alpha);
   --hsl-online-color: hsl(from var(--online-color) h calc(var(--saturation-factor, 1) * s) l/alpha);
   --hsl-idle-color: hsl(from var(--idle-color) h calc(var(--saturation-factor, 1) * s) l/alpha);
@@ -5031,12 +5031,12 @@ code {
   }
 }
 :root {
-  --main-color: #618098;
+  --main-color: #3b5cab;
   --darker-main-color: #060809;
-  --hover-color: #8199ad;
+  --hover-color: #7d91c4;
   --success-color: #43b581;
   --warning-color: #fff;
-  --danger-color: #982929;
+  --danger-color: #c55e6d;
   --info-color: #fff;
   --online-color: #43b581;
   --idle-color: #faa61a;
@@ -5053,14 +5053,14 @@ code {
   --message-max-width: 100%;
   --message-toolbar-space: 240px;
   --accent-text-color: hsl(216,17%,94%);
-  --reply-accent: #738292;
+  --reply-accent: #726086;
   --reply-hue: 211;
   --reply-saturation: 12%;
   --reply-lightness: 51%;
   --reply-hsl: var(--reply-hue),calc(var(--reply-saturation) * var(--saturation-factor)),var(--reply-lightness);
   --reply-opacity: 1;
   --background-shading-percent: 100%;
-  --background-image: url(https://fo-lighty.github.io/ClearDark-Plus/assets/images/Samurai.jpeg);
+  --background-image: url(https://fo-lighty.github.io/ClearDark-Plus/assets/images/kame_house_dragon.jpg);
   --background-position: center;
   --background-size: cover;
   --background-attachment: fixed;
