@@ -14,12 +14,12 @@
   /* SETTINGS */
 :root {
   /* ACCENT COLORS */
-  --main-color: #618098; /* main accent color (hex, rgb or hsl) [default: #618098] */
-  --hover-color: #8199ad; /* hover accent color (hex, rgb or hsl) [default: #8199ad] */
+  --main-color: #3b5cab; /* main accent color (hex, rgb or hsl) [default: #3b5cab] */
+  --hover-color: #7d91c4; /* hover accent color (hex, rgb or hsl) [default: #7d91c4] */
   --success-color: #43b581; /* positive accent color (hex, rgb or hsl) [default: #43b581] */
-  --danger-color: #982929; /* danger accent color (hex, rgb or hsl) [default: #982929] */
+  --danger-color: #c55e6d; /* danger accent color (hex, rgb or hsl) [default: #c55e6d] */
   --accent-text-color: hsl(216,17%,94%); /* The accent text color [default: hsl(216,17%,94%)]. */
-  --hsl-danger-color-hover: hsl(0, 71%, 39%); /* danger accent color hovered (hex, rgb or hsl) [default: hsl(0, 71%, 39%)] */
+  --hsl-danger-color-hover: #67567a; /* danger accent color hovered (hex, rgb or hsl) [default: #67567a] */
   --darker-main-color: #060809; /* darker main accent color (hex, rgb or hsl) [default: #060809] */
   /* STATUS COLORS */
   --online-color: #43b581; /* online status color (hex, rgb or hsl) [default: #43b581] */
@@ -29,7 +29,7 @@
   --offline-color: #808080; /* offline/invisible status color (hex, rgb or hsl) [default: #808080] */
   /* APP BACKGROUND */
   --background-shading-percent: 100%; /* app background shading amount (0 for complete smoothness) [default: 100%] */
-  --background-image: url(https://fo-lighty.github.io/ClearDark-Plus/assets/images/Samurai.jpeg); /* app background image (link must be HTTPS) [default: url(https://fo-lighty.github.io/ClearDark-Plus/assets/images/Samurai.jpeg)]*/
+  --background-image: url(https://fo-lighty.github.io/ClearDark-Plus/assets/images/kame_house_dragon.jpg); /* app background image (link must be HTTPS) [default: url(https://fo-lighty.github.io/ClearDark-Plus/assets/images/kame_house_dragon.jpg)]*/
   --background-position: center; /* app background position [default: center] */
   --background-size: cover; /* app background size (px) [default: cover] */
   --background-attachment: fixed; /* app background attachment [default: fixed] */
@@ -45,7 +45,7 @@
   --user-popout-attachment: var(--background-attachment); /* user popout background attachment [default: var(--background-attachment)] */
   --user-popout-filter: var(--background-filter); /* user popout background adjustments (ex: blur, saturation, brightness) (more info: https://developer.mozilla.org/en-US/docs/Web/CSS/filter) [default: var(--background-filter);] */
   /* REPLY COLOR SETTINGS */
-  --reply-accent: #738292; /* reply accent color (hex, rgb or hsl) [default: #738292] */
+  --reply-accent: #726086; /* reply accent color (hex, rgb or hsl) [default: #726086] */
   /* VERSION LOCAL THEME*/
   --user-local-version: "2.4.0"; /* your current installed version [DO NOT EDIT] */
   /* CARD SETTINGS */
@@ -66,7 +66,7 @@
   --frost-radius-large: 16px; /* corners of modals and settings [default: 16px] */
   --frost-backdrop-blur: 4px; /* blur of the app behind an open modal (0px to turn it off) [default: 4px] */
   /* MENTION HSL COLOR SETTINGS */
-  --mention-color: var(--main-color); /* The mention color [default: var(--main-color)]. */
+  --mention-color: #faa97a; /* The mention color [default: #faa97a]. */
   --mention-opacity: 1; /* The opacity of the mention color [default: 1]. */
   /* MESSAGE COLOR SETTINGS */
   --message-color: hsl(0,0%,0%,0.4); /* The background color of a message [default: hsl(0,0%,0%,0.4)]. */
