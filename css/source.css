@@ -4981,7 +4981,7 @@ code {
 
 :root {
   --latest-stable-version: "3.0.0";
-  --latest-stable-version-s: "2.4.0-S";
+  --latest-stable-version-s: "";
 }
 
 /* Default Variables */
