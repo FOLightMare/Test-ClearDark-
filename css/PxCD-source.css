@@ -3104,11 +3104,21 @@ code {
 }
 
 .container_bvFqCe {
-  background: var(--hsl-card-shading);
+  --cd-quest-from: hsl(from var(--main-color) h s calc(l * 0.55) / 0.9);
+  --cd-quest-to: hsl(from var(--reply-accent) h s calc(l * 0.55) / 0.9);
+  background: transparent;
+}
+
+.container_CXA5dw {
+  background: var(--cd-quest-from);
+}
+
+.overlay_CXA5dw {
+  background: linear-gradient(to top, var(--cd-quest-from) 0, color-mix(in srgb, var(--cd-quest-from) 95%, transparent) 20.31%, transparent 100%) !important;
 }
 
 .container_clpvxq {
-  background: transparent;
+  background: linear-gradient(to bottom, var(--cd-quest-from), var(--cd-quest-to));
 }
 
 .modalBg_hFq1lM {
