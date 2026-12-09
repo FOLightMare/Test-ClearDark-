@@ -10,6 +10,7 @@ on:
       - 'themes/*.theme.css'
       # ...et quand la page d'accueil du site change
       - 'index.html'
+      - 'assets/**'
   # Permet aussi de le lancer à la main (onglet Actions > Builder > Run workflow)
   workflow_dispatch:
 
