@@ -24,7 +24,7 @@
 
 * **Date separators:** The date now sits in a small frosted card between the two lines.
 
-* **Profiles:** Frosted profile widgets (Favorite Game, Games I Like, Want to Play…), light reflections on the user popout, and frosted popouts for profiles that use a Discord profile frame.
+* **Profiles:** Frosted profile widgets (Favorite Game, Games I Like, Want to Play…), light reflections on the user popout, and frosted popouts for profiles that use a Discord profile (without custom frame).
 
 * **Quests:** Quest tiles now use a gradient of the accent colours instead of Discord's grey.
 
