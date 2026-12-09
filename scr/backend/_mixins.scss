@@ -1,3 +1,9 @@
+// MAJOR VERSION OF THE THEME
+// The .theme.css file declares --user-major-version. Features of this major version (frost...)
+// only turn on when both numbers match, and the outdated banner uses it too.
+// Bump it with every major release (and --user-major-version in the .theme.css files).
+$major-version: 3;
+
 @mixin card {
   border: 1px solid var(--hsl-main-color);
   background-color: var(--hsl-card-shading);
@@ -20,9 +26,9 @@
   @if $important {
     $imp: ' !important';
   }
-  $shadows: 'var(--frost-edge)';
+  $shadows: 'var(--frost-edge, 0 0 #0000)';
   @if $shadow {
-    $shadows: 'var(--frost-edge), var(--frost-drop-shadow)';
+    $shadows: 'var(--frost-edge, 0 0 #0000), var(--frost-drop-shadow, 0 0 #0000)';
   }
   $tinted: 'color-mix(in srgb, #{$bg}, var(--hsl-main-color) var(--frost-tint))';
 
@@ -44,12 +50,12 @@
       pointer-events: none;
       background: #{$tinted};
       box-shadow: #{$shadows};
-      backdrop-filter: var(--frost-filter);
+      backdrop-filter: var(--frost-filter, none);
     }
   } @else {
     background: #{$tinted + $imp};
     box-shadow: #{$shadows + $imp};
-    backdrop-filter: #{'var(--frost-filter)' + $imp};
+    backdrop-filter: #{'var(--frost-filter, none)' + $imp};
   }
 }
 
@@ -58,8 +64,56 @@
 @mixin frost-edge($radius: var(--frost-radius), $shadow: true) {
   border-radius: $radius;
   @if $shadow {
-    box-shadow: var(--frost-edge), var(--frost-drop-shadow);
+    box-shadow: var(--frost-edge, 0 0 #0000), var(--frost-drop-shadow, 0 0 #0000);
   } @else {
-    box-shadow: var(--frost-edge);
+    box-shadow: var(--frost-edge, 0 0 #0000);
   }
+}
+
+// OUTDATED BANNER
+// $latest: name of the variable holding the latest release (written by the Builder workflow)
+// 1. theme file from an older major version: red banner, the features of this version are off
+// 2. same major version but a newer release exists: small banner in the main colour
+@mixin outdated-banner($latest: '--latest-stable-version') {
+  @container not style(--user-major-version: #{$major-version}) {
+    .app-mount {
+      border-top: 30px solid var(--danger-color) !important;
+    }
+    body::before {
+      @include banner-box(var(--danger-color), 32px, 14px);
+      content: "⚠️ Theme file v" var(--user-local-version, "?") " is outdated: v#{$major-version} features are off. Get v" var(#{$latest}) " on GitHub! ⚠️";
+    }
+  }
+
+  @container style(--user-major-version: #{$major-version}) and (not style(--user-local-version: var(#{$latest}))) {
+    .app-mount {
+      border-top: 24px solid var(--hsl-main-color) !important;
+    }
+    body::before {
+      @include banner-box(var(--hsl-main-color), 26px, 12px);
+      content: "Update available: v" var(--user-local-version) " → v" var(#{$latest}) " on GitHub";
+    }
+  }
+}
+
+@mixin banner-box($bg, $height, $font-size) {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: $height;
+  background: $bg;
+  color: var(--accent-text-color, var(--normal-text));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  font-family: var(--main-font);
+  font-size: $font-size;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-shadow: 0px 4px 8px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
 }

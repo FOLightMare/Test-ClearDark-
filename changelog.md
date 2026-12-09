@@ -22,6 +22,12 @@
 
     - Mentions `#e1986e`, reply accent `#726086`.
 
+* **Version-aware features and new update banner:** The `.theme.css` file now declares its major version (`--user-major-version`). The v3 features (frost) only turn on with a v3 file: with an older file the theme keeps its previous look instead of mixing both. The banner now has two levels:
+
+    - **Red banner:** your theme file is from an older major version, the new features are off until you download the new file.
+
+    - **Small banner in the main color:** a newer release of the same version is available.
+
 * **Date separators:** The date now sits in a small frosted card between the two lines.
 
 * **Profiles:** Frosted profile widgets (Favorite Game, Games I Like, Want to Play…), light reflections on the user popout, and frosted popouts for profiles that use a Discord profile (without custom frame).

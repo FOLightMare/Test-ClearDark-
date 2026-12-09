@@ -187,7 +187,7 @@
 // They get a see-through frost background instead (like the chat input), with a lighter blur.
 #{c(profile userPopout)}#{c(profile customFrame)} {
   @include frost(cv('shading.input.bg'), var(--frost-radius), $shadow: false, $important: true);
-  backdrop-filter: var(--frost-filter-soft) !important;
+  backdrop-filter: var(--frost-filter-soft, none) !important;
 
   // no wallpaper image behind the frost
   &::before {

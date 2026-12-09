@@ -7,11 +7,11 @@
 #{c(chatForm channelTextArea)} {
   @include frost(cv('shading.input.bg'), var(--frost-radius), $pseudo: before, $shadow: false);
   &::before {
-    box-shadow: var(--frost-edge), 0 0 0 2px cv('shading.input.border');
+    box-shadow: var(--frost-edge, 0 0 #0000), 0 0 0 2px cv('shading.input.border');
     transition: box-shadow 200ms ease;
   }
   &:focus-within::before {
-    box-shadow: var(--frost-edge), 0 0 2px 2px var(--hsl-main-color);
+    box-shadow: var(--frost-edge, 0 0 #0000), 0 0 2px 2px var(--hsl-main-color);
   }
 }
 #{c(chatForm stackedBars)},

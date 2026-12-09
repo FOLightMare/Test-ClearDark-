@@ -14,21 +14,32 @@
   --frost-radius: 12px;            // corners of popouts and menus
   --frost-radius-large: 16px;      // corners of modals and settings
   --frost-backdrop-blur: 4px;      // blur of the app behind an open modal (0px = none)
+}
 
-  // DO NOT EDIT THESE -- VARIABLES ARE NOT TO BE DISTRIBUTED TO END USER.
-  --frost-filter: blur(var(--frost-blur)) saturate(var(--frost-saturation)) brightness(var(--frost-brightness));
-  // half the blur (profile popouts with a frame)
-  --frost-filter-soft: blur(calc(var(--frost-blur) * 0.5)) saturate(var(--frost-saturation)) brightness(var(--frost-brightness));
-  --frost-lx: cos(var(--frost-light-angle));
-  --frost-ly: sin(var(--frost-light-angle));
-  // Edge reflections, in order: thin outline, bright rim on the lit side,
-  // faint refraction on the opposite side, inner shade that gives the frost its thickness.
-  // (no comments inside the value: Sass copies custom property values as-is)
-  --frost-edge: inset 0 0 0 1px hsl(from var(--frost-light-color) h s l / calc(var(--frost-reflex) * 0.12)), inset calc(var(--frost-lx) * -1.5px) calc(var(--frost-ly) * -1.5px) 1px -0.5px hsl(from var(--frost-light-color) h s l / calc(var(--frost-reflex) * 0.5)), inset calc(var(--frost-lx) * 1.5px) calc(var(--frost-ly) * 1.5px) 1px -0.5px hsl(from var(--frost-light-color) h s l / calc(var(--frost-reflex) * 0.18)), inset calc(var(--frost-lx) * 4px) calc(var(--frost-ly) * 6px) 10px -4px hsl(0 0% 0% / calc(var(--frost-reflex) * 0.45));
-  --frost-drop-shadow: 0 10px 30px hsl(0 0% 0% / 0.35);
+
+// FROST IS A V#{$major-version} FEATURE
+// The computed variables below only exist when the .theme.css file declares
+// --user-major-version: #{$major-version}. With an older file they are missing: every use falls back
+// to "no blur, no reflection" (see the var() fallbacks) and the theme keeps its previous look.
+// (body, and not :root, because a style query needs a parent element to read the variable from)
+@container style(--user-major-version: #{$major-version}) {
+  body {
+    // DO NOT EDIT THESE -- VARIABLES ARE NOT TO BE DISTRIBUTED TO END USER.
+    --frost-filter: blur(var(--frost-blur)) saturate(var(--frost-saturation)) brightness(var(--frost-brightness));
+    // half the blur (profile popouts with a frame)
+    --frost-filter-soft: blur(calc(var(--frost-blur) * 0.5)) saturate(var(--frost-saturation)) brightness(var(--frost-brightness));
+    --frost-lx: cos(var(--frost-light-angle));
+    --frost-ly: sin(var(--frost-light-angle));
+    // Edge reflections, in order: thin outline, bright rim on the lit side,
+    // faint refraction on the opposite side, inner shade that gives the frost its thickness.
+    // (no comments inside the value: Sass copies custom property values as-is)
+    --frost-edge: inset 0 0 0 1px hsl(from var(--frost-light-color) h s l / calc(var(--frost-reflex) * 0.12)), inset calc(var(--frost-lx) * -1.5px) calc(var(--frost-ly) * -1.5px) 1px -0.5px hsl(from var(--frost-light-color) h s l / calc(var(--frost-reflex) * 0.5)), inset calc(var(--frost-lx) * 1.5px) calc(var(--frost-ly) * 1.5px) 1px -0.5px hsl(from var(--frost-light-color) h s l / calc(var(--frost-reflex) * 0.18)), inset calc(var(--frost-lx) * 4px) calc(var(--frost-ly) * 6px) 10px -4px hsl(0 0% 0% / calc(var(--frost-reflex) * 0.45));
+    --frost-drop-shadow: 0 10px 30px hsl(0 0% 0% / 0.35);
+    --frost-backdrop-filter: blur(var(--frost-backdrop-blur));
+  }
 }
 
 // BLUR BEHIND OPEN MODALS
 #{c(main backdrop)} {
-  backdrop-filter: blur(var(--frost-backdrop-blur));
+  backdrop-filter: var(--frost-backdrop-filter, none);
 }

@@ -48,6 +48,7 @@
   --reply-accent: #726086; /* reply accent color (hex, rgb or hsl) [default: #726086] */
   /* VERSION LOCAL THEME*/
   --user-local-version: "3.0.0"; /* your current installed version [DO NOT EDIT] */
+  --user-major-version: 3; /* major version of this file: turns on the features of this version [DO NOT EDIT] */
   /* CARD SETTINGS */
   --card-color: hsl(0,0%,0%,0.4); /* the background color of the cards [default: hsl(0,0%,0%,0.4)] */
   --card-color-hover: hsl(0,0%,0%,0.5); /* the background color of the cards when hovered [default: hsl(0,0%,0%,0.5)] */
