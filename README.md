@@ -17,7 +17,7 @@ Discord gets a sleek, frosted upgrade with ClearDark+ V3! Still clear, dark and 
 - **Frost** — a frosted glass system (blur, light reflections on the edges, soft shadow) on popouts, context menus, modals, the settings window, the chat input, the hover toolbar, the date separators, the profile widgets and more. Everything can be tuned or turned off from the [Frost](#frost) variables.
 - **Message cards that fit their content** — cards follow the size of the text, the username and the time instead of always taking the full width. Can be switched back to full width with [`--message-width`](#message-color-settings).
 - **Adaptive hover toolbar** — on short messages the toolbar (reactions, reply, forward…) sits next to the card; on long messages it sits on the card's top corner, so it never hides the username or goes under the member list.
-- **New background and colours** — Kame House background with a matching accent palette (blue accent, orange mentions, softer reds).
+- **New background and colours** — Kame House background with a matching accent palette (blue and orange accent, softer reds).
 
 #### **CSS link**
 
