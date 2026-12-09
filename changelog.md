@@ -22,8 +22,6 @@
 
     - Mentions `#e1986e`, reply accent `#726086`.
 
-    - Danger color `#c55e6d`, with the new `--hsl-danger-color-hover` variable (`#67567a`) for hovered danger buttons.
-
 * **Date separators:** The date now sits in a small frosted card between the two lines.
 
 * **Profiles:** Frosted profile widgets (Favorite Game, Games I Like, Want to Play…), light reflections on the user popout, and frosted popouts for profiles that use a Discord profile frame.
