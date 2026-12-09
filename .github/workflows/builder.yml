@@ -43,10 +43,13 @@ jobs:
       - name: Install Sass
         run: npm install -g sass
 
-      # 4. Compiler : scr/*.scss -> css/*.css
+      # 4. Compiler : scr/*.scss -> css/v3/*.css
+      #    css/v3/ = thème actuel, importé par les .theme.css v3.
+      #    css/main.css et css/PxCD-main.css (sans v3/) sont les points d'entrée LEGACY des fichiers v2 :
+      #    ils sont écrits à la main (v2.4 figée + bandeau) et le workflow n'y touche plus.
       - name: Builder CSS
         run: |
-          mkdir -p css
+          mkdir -p css/v3
 
           THEME_VERSION_BASE=$(grep "@version" "themes/ClearDark-Plus-T&B.theme.css" | awk '{print $3}')
           THEME_VERSION_SPEC=$(grep "@version" "themes/Pokémon x ClearDark-Plus-T&B.theme.css" | awk '{print $3}')
@@ -56,9 +59,9 @@ jobs:
             --latest-stable-version-s: \"$THEME_VERSION_SPEC\";
             }" > scr/_version.scss
 
-          sass scr/main.scss css/main.css --load-path=scr --no-source-map
-          sass scr/PxCD.scss css/PxCD-main.css --load-path=scr --no-source-map
-          sass scr/betterdiscord.scss css/additional.css --load-path=scr --no-source-map
+          sass scr/main.scss css/v3/main.css --load-path=scr --no-source-map
+          sass scr/PxCD.scss css/v3/PxCD-main.css --load-path=scr --no-source-map
+          sass scr/betterdiscord.scss css/v3/additional.css --load-path=scr --no-source-map
 
       # 5. Préparer le site (le CSS fraîchement compilé est dans le dossier de travail)
       - name: Setup Pages
@@ -76,7 +79,7 @@ jobs:
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'CSS Version updated'
-          file_pattern: 'css/*.css scr/_version.scss'
+          file_pattern: 'css/v3/*.css scr/_version.scss'
           commit_user_name: "Lighty's Compiler Bot"
 
   deploy:

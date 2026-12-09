@@ -68,18 +68,21 @@ $calc: h calc(#{$sf} * s) l / alpha; // avoid repetition
 
   // DO NOT EDIT THESE -- VARIABLES ARE NOT TO BE DISTRIBUTED TO END USER.
   // If the version doesn't match the latest one
+  // v3 only: the CSS in css/v3/ is only imported by v3 .theme.css files,
+  // so a mismatch here just means a newer v3.x release is out (soft banner, not a warning).
+  // v2 files import css/main.css (legacy, frozen v2.4) and get the red banner there.
   @container not style(--user-local-version: var(--latest-stable-version)) {
     .app-mount {
-      border-top: 30px solid var(--danger-color) !important;
+      border-top: 30px solid var(--main-color) !important;
     }
     body::before {
-      content: "⚠️ Outdated version (" var(--user-local-version) "). v" var(--latest-stable-version) " is available on GitHub! ⚠️";
+      content: "✨ Update available: v" var(--latest-stable-version) " is out on GitHub (you have v" var(--user-local-version) ") ✨";
       position: fixed;
       top: 0;
       left: 0;
       right: 0px;
       height: 32px;
-      background: var(--danger-color);
+      background: var(--main-color);
       color: var(--normal-text);
       display: flex;
       align-items: center;
