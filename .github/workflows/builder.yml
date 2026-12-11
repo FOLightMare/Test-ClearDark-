@@ -10,6 +10,9 @@ on:
       - 'themes/*.theme.css'
       # ...et quand la page d'accueil du site change
       - 'index.html'
+      # ...et quand le tri v2/v3 change
+      - '.github/scripts/**'
+      - 'css/legacy/**'
   # Permet aussi de le lancer à la main (onglet Actions > Builder > Run workflow)
   workflow_dispatch:
 
@@ -43,10 +46,12 @@ jobs:
       - name: Install Sass
         run: npm install -g sass
 
-      # 4. Compiler : scr/*.scss -> css/*.css
+      # 4. Compiler : scr/*.scss -> css/v3/*.css (une adresse par version majeure)
+      #    Les .theme.css v3 importent css/v3/. Quand la v4 sortira, on compilera dans css/v4/
+      #    et css/v3/ restera figé pour ceux qui gardent un fichier v3.
       - name: Builder CSS
         run: |
-          mkdir -p css
+          mkdir -p css/v3
 
           THEME_VERSION_BASE=$(grep "@version" "themes/ClearDark-Plus-T&B.theme.css" | awk '{print $3}')
           THEME_VERSION_SPEC=$(grep "@version" "themes/Pokémon x ClearDark-Plus-T&B.theme.css" | awk '{print $3}')
@@ -56,11 +61,20 @@ jobs:
             --latest-stable-version-s: \"$THEME_VERSION_SPEC\";
             }" > scr/_version.scss
 
-          sass scr/main.scss css/main.css --load-path=scr --no-source-map
-          sass scr/PxCD.scss css/PxCD-main.css --load-path=scr --no-source-map
-          sass scr/betterdiscord.scss css/additional.css --load-path=scr --no-source-map
+          sass scr/main.scss css/v3/main.css --load-path=scr --no-source-map
+          sass scr/PxCD.scss css/v3/PxCD-main.css --load-path=scr --no-source-map
+          sass scr/betterdiscord.scss css/v3/additional.css --load-path=scr --no-source-map
 
-      # 5. Préparer le site (le CSS fraîchement compilé est dans le dossier de travail)
+      # 5. Anciennes adresses (css/main.css, css/PxCD-main.css), importées par les fichiers v2 ET v3.0.0 :
+      #    le script fusionne la v3 actuelle (pour les fichiers v3.0.0) et la v2.4 figée de css/legacy/
+      #    (pour tous les autres). Le tri se fait sur --user-local-version / --message-width du .theme.css.
+      - name: Legacy entry points
+        run: |
+          python3 .github/scripts/legacy_gate.py css/v3/main.css css/legacy/main-v2.4.css css/main.css
+          python3 .github/scripts/legacy_gate.py css/v3/PxCD-main.css css/legacy/PxCD-main-v2.4.css css/PxCD-main.css
+          cp css/v3/additional.css css/additional.css
+
+      # 6. Préparer le site (le CSS fraîchement compilé est dans le dossier de travail)
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
@@ -69,14 +83,14 @@ jobs:
         with:
           path: .
 
-      # 6. Garder une copie du CSS compilé dans le dépôt (utile pour l'historique / jsDelivr).
+      # 7. Garder une copie du CSS compilé dans le dépôt (utile pour l'historique / jsDelivr).
       #    Le déploiement ne dépend plus de ce commit.
       - name: Commit compiled CSS
         continue-on-error: true
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
           commit_message: 'CSS Version updated'
-          file_pattern: 'css/*.css scr/_version.scss'
+          file_pattern: 'css/*.css css/v3/*.css scr/_version.scss'
           commit_user_name: "Lighty's Compiler Bot"
 
   deploy:
