@@ -39,8 +39,8 @@
   --frost-drop-shadow: 0 10px 30px hsl(0 0% 0% / 0.35);
 }
 :root {
-  --latest-stable-version: "3.0.0";
-  --latest-stable-version-s: "3.0.0-S";
+  --latest-stable-version: "3.0.1";
+  --latest-stable-version-s: "3.0.1-S";
 }
 :root {
   --hsl-main-color: hsl(from var(--main-color) h calc(var(--saturation-factor, 1) * s) l/alpha);
