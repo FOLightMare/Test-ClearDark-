@@ -2,6 +2,14 @@
 
 ## Changelog
 
+### Version 3.0.1 (MM/DD/2026)
+
+* **Older versions keep working:** `.theme.css` files older than v3.0.0 are no longer left with a broken mix of old and new styles. They keep the v2.4 look, without the v3 features, and show a banner inviting you to update. Nothing to change in those files.
+
+* **New CSS address:** The theme is now loaded from `css/v3/`. Download the new `.theme.css` file to use it; v3.0.0 files keep working and show the update banner.
+
+* **Pokémon x ClearDark+:** Fixed the version number written in the `.theme.css` file (it said `2.4.0-S`), which made the update banner appear all the time.
+
 ### Version 3.0.0 (12/07/2026)
 
 #### **Legacy Support Notice:** Versions of the theme lower than **version 3.0.0** are no longer supported. A warning banner will appear if your theme is out of date. Please download the latest `.theme.css` file to keep everything working.
